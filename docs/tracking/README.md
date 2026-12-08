@@ -1,5 +1,7 @@
 # Stery Suite progress tracking
 
+> **FROZEN ARCHIVE.** Work is now tracked as GitHub Issues in this repo plus Project #1 "Stery Suite" (see `../engineering/github-workflow.md`). `tracker.json` and its xlsx/csv are a migration archive: do not add or update tasks here. The text below describes the pre-migration process and is kept for provenance.
+
 Tracks the suite roadmap (stages S0-S5 in `../00_Analisis_Dampak_Risiko.en.md` section 7) across SELA (`SEL`), POS-Stery (`POS`), HRIS-Stery (`HRS`), `stery-kit` (`KIT`) and the future platform / suite-level work (`SUI`). Same workflow as SELA's tracker (`SELA/docs/tracking/README.md`); the SELA rollup reads `SELA/docs/tracking/tracker.json` live.
 
 ## Files
