@@ -242,7 +242,7 @@ Default values follow the related decisions; derived documents use `tbd` until t
 | OQ-5 | Production hosting (beyond development machine + ngrok) | `tbd` | RISK-SUI-13, deployment profile |
 | OQ-6 | Bundle rules: whether a bundle locks SKUs, whether mid-cycle add-ons are prorated | `tbd` | Billing model |
 | OQ-7 | Go module owner handle for new repos (default `Briyantama`, unverified) | `Briyantama` | Module path in all `go.mod` files |
-| OQ-8 | Default SELA retention decision (K-2) and POS PPN/receipt | `tbd` | Gates S0 and S2 |
+| OQ-8 | Default SELA retention decision (K-2) and POS PPN/receipt | SELA retention: decided, 7/30/365/730 days for Gratis/Hemat/Standar/Premium (A8, `SELA/docs/verification/owner-decisions.md`). POS PPN: decided: per-merchant setting, price inclusive or exclusive of PPN, shown on receipt (2026-12-09); rate and rounding rules `tbd` (confirm with accountant) | Gates S0 and S2 |
 | OQ-9 | Whether INT-1..INT-3 are actually requested by customers | Hypothesis, validate demand | Scope of S5 |
 | OQ-10 | Target customer segment for HRS, POS, and the suite package (no segment statement in the repos) | `tbd` | BRD 4.1, PRD 2 and 8 |
 
