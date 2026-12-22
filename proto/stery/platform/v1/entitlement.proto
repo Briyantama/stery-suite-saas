@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package stery.platform.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/platform/v1;platformv1";
+
+// EntitlementService checks feature entitlements, serves signed snapshots,
+// and receives usage reports from suite-mode products (FR-SUI-02.4, FR-SUI-02.5, FR-SUI-02.10).
+service EntitlementService {
+  rpc Check(CheckRequest) returns (CheckResponse);
+  rpc GetSnapshot(GetSnapshotRequest) returns (GetSnapshotResponse);
+  rpc ReportUsage(ReportUsageRequest) returns (ReportUsageResponse);
+}
+
+message CheckRequest {
+  string org_id = 1;
+  string product_code = 2;
+  string feature_key = 3;
+}
+
+message CheckResponse {
+  bool allowed = 1;
+  optional int64 limit_value = 2;
+  int64 version = 3;
+}
+
+message GetSnapshotRequest {
+  string org_id = 1;
+  int64 if_version = 2;
+}
+
+message GetSnapshotResponse {
+  bool unchanged = 1;
+  int64 version = 2;
+  bytes payload_json = 3;
+  bytes signature = 4;
+}
+
+message ReportUsageRequest {
+  string org_id = 1;
+  string product_code = 2;
+  string dimension = 3;
+  int64 value = 4;
+  google.protobuf.Timestamp reported_at = 5;
+}
+
+message ReportUsageResponse {}

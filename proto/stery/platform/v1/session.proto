@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package stery.platform.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/platform/v1;platformv1";
+
+// SessionService resolves opaque platform sessions, stores per-product session attributes,
+// and revokes sessions (FR-SUI-01.5, FR-SUI-01.7, FR-SUI-01.12).
+service SessionService {
+  rpc Introspect(IntrospectRequest) returns (IntrospectResponse);
+  rpc SetAttribute(SetAttributeRequest) returns (SetAttributeResponse);
+  rpc Revoke(RevokeRequest) returns (RevokeResponse);
+}
+
+message IntrospectRequest {
+  string session_token = 1;
+  string product_code = 2;
+}
+
+message IntrospectResponse {
+  bool active = 1;
+  bool product_access = 2;
+  Principal principal = 3;
+}
+
+message Principal {
+  string user_id = 1;
+  string org_id = 2;
+  string org_role = 3;
+  string product_role = 4;
+  repeated string permissions = 5;
+  map<string, string> attributes = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+
+message SetAttributeRequest {
+  string session_token = 1;
+  string product_code = 2;
+  string key = 3;
+  string value = 4;
+}
+
+message SetAttributeResponse {}
+
+message RevokeRequest {
+  string session_token = 1;
+}
+
+message RevokeResponse {}

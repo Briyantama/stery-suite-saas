@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package stery.platform.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/platform/v1;platformv1";
+
+// AuditService records batched, idempotent product audit events into the platform sink (FR-SUI-05.3).
+service AuditService {
+  rpc Record(RecordRequest) returns (RecordResponse);
+}
+
+message AuditEvent {
+  string event_id = 1;
+  string org_id = 2;
+  string product_code = 3;
+  string actor_type = 4;
+  string actor_id = 5;
+  string action = 6;
+  string outcome = 7;
+  google.protobuf.Timestamp occurred_at = 8;
+  bytes details_json = 9;
+}
+
+message RecordRequest {
+  repeated AuditEvent events = 1;
+}
+
+message RecordResponse {
+  int32 recorded_count = 1;
+}
