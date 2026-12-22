@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package stery.product.v1;
+
+import "stery/platform/v1/integration.proto";
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/product/v1;productv1";
+
+// DeliveryService is implemented by every suite-mode product to receive cross-product
+// and platform control event envelopes (FR-SUI-07.10).
+service DeliveryService {
+  rpc Deliver(DeliverRequest) returns (DeliverResponse);
+}
+
+message DeliverRequest {
+  stery.platform.v1.EventEnvelope envelope = 1;
+}
+
+message DeliverResponse {
+  bool ack = 1;
+  bool retryable = 2;
+  string message = 3;
+}

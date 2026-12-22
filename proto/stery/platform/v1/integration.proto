@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package stery.platform.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/platform/v1;platformv1";
+
+// IntegrationService ingests cross-product event envelopes from product outboxes (FR-SUI-07.8).
+service IntegrationService {
+  rpc Publish(PublishRequest) returns (PublishResponse);
+}
+
+message EventEnvelope {
+  string event_id = 1;
+  string event_type = 2;
+  string org_id = 3;
+  string store_id = 4;
+  string actor_id = 5;
+  google.protobuf.Timestamp occurred_at = 6;
+  int32 schema_version = 7;
+  bytes payload_json = 8;
+}
+
+message PublishRequest {
+  repeated EventEnvelope envelopes = 1;
+}
+
+message PublishResponse {
+  int32 accepted_count = 1;
+  repeated RejectedEnvelope rejected = 2;
+}
+
+message RejectedEnvelope {
+  string event_id = 1;
+  string reason = 2;
+}

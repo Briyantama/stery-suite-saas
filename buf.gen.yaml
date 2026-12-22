@@ -1,0 +1,11 @@
+version: v2
+# Generated code is committed under gen/go. Run scripts/proto-gen.sh to regenerate.
+plugins:
+  - local: protoc-gen-go
+    out: gen/go
+    opt:
+      - module=github.com/Briyantama/stery-suite-saas/gen/go
+  - local: protoc-gen-go-grpc
+    out: gen/go
+    opt:
+      - module=github.com/Briyantama/stery-suite-saas/gen/go

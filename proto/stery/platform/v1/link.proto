@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package stery.platform.v1;
+
+option go_package = "github.com/Briyantama/stery-suite-saas/gen/go/stery/platform/v1;platformv1";
+
+// LinkService handles the org-tenant link handshake between products and the platform
+// (FR-SUI-07.2, FR-SUI-07.3, FR-SUI-07.5).
+service LinkService {
+  rpc Confirm(ConfirmRequest) returns (ConfirmResponse);
+  rpc GetStatus(GetStatusRequest) returns (GetStatusResponse);
+}
+
+message LocalUser {
+  string external_ref = 1;
+  string email_hash = 2;
+  string display_name = 3;
+}
+
+message ConfirmRequest {
+  string link_code = 1;
+  string product_code = 2;
+  string tenant_ref = 3;
+  repeated LocalUser local_users = 4;
+}
+
+message ConfirmResponse {
+  string link_id = 1;
+  string org_id = 2;
+  string status = 3;
+}
+
+message GetStatusRequest {
+  string product_code = 1;
+  string tenant_ref = 2;
+}
+
+message GetStatusResponse {
+  string link_id = 1;
+  string org_id = 2;
+  string status = 3;
+}
