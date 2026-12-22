@@ -24,7 +24,7 @@ Source of truth: FSD [section 4.09 (FR-SUI-SEC.1-12)](../FSD_Stery_Suite.en.md) 
 | PII | `kit/piicrypt`: AES-256-GCM, per-purpose AAD, key id on ciphertext, HMAC blind index, previous key for rotation; keys only from env | FR-SUI-SEC.6 |
 | Rate limiting | Fail-closed Dragonfly limiter on OTP, login, invitations, links, webhooks; client IP only via `httpx.TrustedProxies` | FR-SUI-SEC.7 |
 | Secrets | Never in repo or logs; fail-fast config; redacted printing; no binaries in repo; secret scan as a `check.sh` stage is `tbd` | FR-SUI-SEC.8 |
-| Data subject rights | Copy and deletion/anonymisation of identity data; billing records retained; retention period `tbd` | FR-SUI-SEC.10 |
+| Data subject rights | Copy and deletion/anonymisation of identity data; billing records retained; SELA retention period decided: 7/30/365/730 days for Gratis/Hemat/Standar/Premium (A8, `SELA/docs/verification/owner-decisions.md`), POS and HRIS retention `tbd` | FR-SUI-SEC.10 |
 | Audit | Append-only `audit_logs` with DB triggers rejecting `UPDATE`/`DELETE`/`TRUNCATE` | FSD 5.2, NFR-SUI-10 |
 | Uploads (products) | ClamAV scan fail-closed; presigned URLs only | STACK-SPEC 8 |
 | Images | Pin tags or digests, no `:latest` | FR-SUI-08.13, RISK-SUI-13 |

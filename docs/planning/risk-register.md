@@ -41,7 +41,7 @@ Process risks (Proposed, not in the analysis):
 | OQ-5 | Production hosting | `tbd` | before release |
 | OQ-6 | Bundle rules, proration | `tbd` | S4 |
 | OQ-7 | Go module owner handle for new repos | `Briyantama` | S1 |
-| OQ-8 | SELA retention (K-2), POS PPN/receipt | `tbd` | S0, S2 |
+| OQ-8 | SELA retention (K-2), POS PPN/receipt | SELA retention decided 7/30/365/730 days (A8, `SELA/docs/verification/owner-decisions.md`); POS PPN decided: per-merchant setting, price inclusive or exclusive of PPN, shown on receipt (2026-12-09); rate and rounding `tbd` (accountant) | S0, S2 |
 | OQ-9 | Are INT-1..3 actually requested | hypothesis | S5 |
 | OQ-10 | Target customer segment | `tbd` | BRD/PRD |
 | OQ-F1..F10 | FSD-specific (session TTL, `kit/port` location, kit tag scheme, password policy, Provider extraction, PPN on invoices, audit retention vs erasure, gRPC TLS, RLS system tables, link cancel) | See [FSD 12.3](../FSD_Stery_Suite.en.md) | S1-S4 |

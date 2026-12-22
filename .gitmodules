@@ -1,0 +1,12 @@
+[submodule "HRIS-Stery"]
+	path = HRIS-Stery
+	url = git@github.com:Briyantama/HRIS-Stery.git
+[submodule "POS-Stery"]
+	path = POS-Stery
+	url = git@github.com:Briyantama/POS-Stery.git
+[submodule "SELA"]
+	path = SELA
+	url = git@github.com:Briyantama/SELA.git
+[submodule "stery-kit"]
+	path = stery-kit
+	url = git@github.com:Briyantama/stery-kit.git

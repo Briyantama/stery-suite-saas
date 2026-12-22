@@ -242,7 +242,7 @@ Nilai default mengikuti keputusan terkait; dokumen turunan memakai `tbd` sampai 
 | OQ-5 | Hosting produksi (di luar mesin pengembangan + ngrok) | `tbd` | RISK-SUI-13, profil deploy |
 | OQ-6 | Aturan bundel: apakah bundel mengunci SKU, apakah add-on mid-cycle diprorata | `tbd` | Model billing |
 | OQ-7 | Handle pemilik modul Go untuk repo baru (default `Briyantama`, tidak terverifikasi) | `Briyantama` | Path modul di seluruh `go.mod` |
-| OQ-8 | Keputusan retensi default SELA (K-2) dan PPN/struk POS | `tbd` | Gerbang S0 dan S2 |
+| OQ-8 | Keputusan retensi default SELA (K-2) dan PPN/struk POS | Retensi SELA: diputuskan, 7/30/365/730 hari untuk Gratis/Hemat/Standar/Premium (A8, `SELA/docs/verification/owner-decisions.md`). PPN POS: diputuskan: pengaturan per merchant, harga sudah termasuk atau belum termasuk PPN, tampil di struk (2026-12-09); tarif dan aturan pembulatan `tbd` (konfirmasi ke akuntan) | Gerbang S0 dan S2 |
 | OQ-9 | Apakah INT-1..INT-3 benar-benar diminta pelanggan | Hipotesis, validasi permintaan | Lingkup S5 |
 | OQ-10 | Segmen pelanggan target HRS, POS, dan paket suite (tidak ada pernyataan segmen di repo) | `tbd` | BRD 4.1, PRD 2 dan 8 |
 
